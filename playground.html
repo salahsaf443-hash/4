@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>جرّب كود C++</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="top">
+    <div>
+      <h1 data-i18n="title"></h1>
+      <p class="sub" data-i18n="sub"></p>
+    </div>
+    <div class="top-actions">
+      <a class="btn ghost" href="index.html" data-i18n="home"></a>
+      <button id="lang" class="btn ghost" type="button"></button>
+    </div>
+  </header>
+
+  <section class="controls">
+    <label class="field"><span data-i18n="example"></span><select id="ex"></select></label>
+    <button id="run" class="btn primary" type="button"><span class="ic">⚙</span><span data-i18n="run"></span></button>
+    <button id="edit" class="btn" type="button"><span class="ic">✎</span><span data-i18n="edit"></span></button>
+    <button id="prev" class="btn" type="button"><span class="ic">‹</span><span data-i18n="prev"></span></button>
+    <button id="play" class="btn" type="button"><span class="ic" id="playIc">▶</span><span id="playTx"></span></button>
+    <button id="next" class="btn" type="button"><span data-i18n="next"></span><span class="ic">›</span></button>
+    <button id="reset" class="btn" type="button"><span class="ic">↺</span><span data-i18n="reset"></span></button>
+    <label class="field"><span data-i18n="speed"></span><input id="speed" type="range" min="0.25" max="3" step="0.25" value="1"><output id="speedOut">1x</output></label>
+  </section>
+
+  <section class="explain" id="explainBox" aria-live="polite">
+    <div class="count" id="count"></div>
+    <p id="explain"></p>
+  </section>
+
+  <main class="workspace">
+    <section class="panel">
+      <h2 data-i18n="example"></h2>
+      <textarea id="src" class="editor" spellcheck="false" dir="ltr"></textarea>
+      <pre id="code" class="code" hidden></pre>
+      <label class="stack-label"><span data-i18n="input"></span>
+        <textarea id="inp" class="editor small" spellcheck="false" dir="ltr" rows="2"></textarea>
+      </label>
+    </section>
+    <section class="panel">
+      <h2 data-i18n="vars"></h2>
+      <div id="vars" class="vars"></div>
+      <h2 data-i18n="treeH"></h2>
+      <div id="tree" class="tree-scroll"></div>
+      <h2 data-i18n="outH"></h2>
+      <pre id="out" class="out"></pre>
+      <div id="inrow" class="inrow" hidden><input id="cin" type="text" dir="ltr" autocomplete="off"><button id="send" class="btn primary" type="button" data-i18n="send"></button></div>
+    </section>
+  </main>
+
+  <script src="interp.js"></script>
+  <script src="play.js"></script>
+</body>
+</html>
